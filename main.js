@@ -3,6 +3,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { totp } = require('otplib');
+const base32 = require('base32.js');
 
 const app = express();
 app.use(express.json());
@@ -10,10 +11,11 @@ app.use(express.json());
 const SEED_PATH = '/data/seed.txt';
 const PRIVATE_KEY_PATH = path.join(__dirname, 'student_private.pem');
 
-// Helper: Convert Hex Seed to Base32 for otplib
+// Correct Helper: Convert Hex Seed to Base32 using base32.js
 const hexToBase32 = (hex) => {
     const buf = Buffer.from(hex, 'hex');
-    return buf.toString('base32').replace(/=/g, ''); // Standard TOTP base32
+    const encoder = new base32.Encoder();
+    return encoder.write(buf).finalize();
 };
 
 // POST /decrypt-seed
