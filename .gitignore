@@ -1,0 +1,25 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+package-lock.json
+
+# Local data and logs (volumes handle these in production)
+data/seed.txt
+cron/last_code.txt
+encrypted_seed.txt
+
+# Temporary/Setup scripts
+request_seed.js
+
+# OS Metadata
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
+
+# DO NOT IGNORE THESE (Required for Evaluation)
+!student_private.pem
+!student_public.pem
+!instructor_public.pem

@@ -1,0 +1,1 @@
+* * * * * /usr/local/bin/node /app/scripts/log_2fa_cron.js >> /cron/last_code.txt 2>&1
